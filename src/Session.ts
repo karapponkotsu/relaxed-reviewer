@@ -24,6 +24,8 @@ export default class Session {
 			this.notes = queryResult;
 			if (this.plugin.settings.saveSession) {
 				this.currentSessionId = new Date().toISOString();
+				this.plugin.settings.currentSessionId = this.currentSessionId;
+				await this.plugin.saveData(this.plugin.settings);
 			}
 		} else {
 			this.notes = this.notes.filter((item) => queryResult.includes(item));

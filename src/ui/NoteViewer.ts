@@ -58,27 +58,35 @@ export default class NoteViewer {
 
 			contentEl.addClass('markdown-preview-view');
 
-			const questionContainer = contentEl.createDiv({
-				cls: 'reviewer-question',
-			});
-			questionContainer.dataset.sourcePath = file.path;
+			const frontsideContainer = contentEl.createDiv();
+			frontsideContainer.dataset.sourcePath = file.path;
 
-			const separatorContainer = contentEl.createEl('hr', {
+			const separatorContainer1 = contentEl.createEl('hr', {
 				cls: 'reviewer-divider',
 			});
-			separatorContainer.style.display = 'none';
+			separatorContainer1.style.display = 'none';
 
-			const answerContainer = contentEl.createDiv({
-				cls: 'reviewer-answer',
+			const backsideContainer = contentEl.createDiv();
+			backsideContainer.dataset.sourcePath = file.path;
+
+			const separatorContainer2 = contentEl.createEl('hr', {
+				cls: 'reviewer-divider',
 			});
-			answerContainer.dataset.sourcePath = file.path;
+			separatorContainer2.style.display = 'none';
 
-			if (note.answer !== null && note.answer !== '') {
+			const extrasideContainer = contentEl.createDiv();
+			extrasideContainer.dataset.sourcePath = file.path;
+
+			if (note.backside !== null && note.backside !== '') {
 				if (this.plugin.settings.flipNote) {
-					questionContainer.style.display = 'none';
+					frontsideContainer.style.display = 'none';
 				} else {
-					answerContainer.style.display = 'none';
+					backsideContainer.style.display = 'none';
 				}
+			}
+
+			if (note.extraside !== null && note.extraside !== '') {
+				extrasideContainer.style.display = 'none';
 			}
 
 			this.component = new Component();
@@ -86,17 +94,27 @@ export default class NoteViewer {
 
 			await MarkdownRenderer.render(
 				this.app,
-				note.question,
-				questionContainer,
+				note.frontside,
+				frontsideContainer,
 				file.path,
 				this.component,
 			);
 
-			if (note.answer !== null) {
+			if (note.backside !== null) {
 				await MarkdownRenderer.render(
 					this.app,
-					note.answer,
-					answerContainer,
+					note.backside,
+					backsideContainer,
+					file.path,
+					this.component,
+				);
+			}
+
+			if (note.extraside !== null) {
+				await MarkdownRenderer.render(
+					this.app,
+					note.extraside,
+					extrasideContainer,
 					file.path,
 					this.component,
 				);
@@ -118,22 +136,24 @@ export default class NoteViewer {
 				cls: 'reviewer-grade-buttons',
 			});
 
-			if (note.answer !== null && note.answer !== '') {
+			if (note.backside !== null && note.backside !== '') {
 				const button = buttonsContainer.createEl('button', {
 					text: 'Show Answer',
 				});
 
 				button.addEventListener('click', () => {
-					questionContainer.style.display = 'block';
-					answerContainer.style.display = 'block';
-					separatorContainer.style.display = 'block';
+					frontsideContainer.style.display = 'block';
+					separatorContainer1.style.display = 'block';
+					backsideContainer.style.display = 'block';
+					separatorContainer2.style.display = 'block';
+					extrasideContainer.style.display = 'block';
 					button.remove();
 
 					this.createGradeButtons(file, gradeButtonsContainer);
 				});
 			}
 
-			if (note.answer === null || note.answer === '') {
+			if (note.backside === null || note.backside === '') {
 				this.createGradeButtons(file, gradeButtonsContainer);
 			}
 

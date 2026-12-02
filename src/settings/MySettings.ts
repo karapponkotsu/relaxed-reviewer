@@ -5,6 +5,7 @@ export interface MySettings {
 	maxGrade: string;
 	frontmatterName: string;
 	defaultDataviewQuery: string;
+	currentSessionId: string | null;
 }
 
 export const DEFAULT_MYSETTINGS: MySettings = {
@@ -14,4 +15,5 @@ export const DEFAULT_MYSETTINGS: MySettings = {
 	maxGrade: '7',
 	frontmatterName: 'relaxed_reviewer',
 	defaultDataviewQuery: 'LIST',
+	currentSessionId: null,
 };

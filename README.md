@@ -42,8 +42,9 @@ The plugin adds three commands, accessible via `Ctrl/Cmd + P`:
 - A **Show Answer** button appears when a note contains a hidden section. Clicking it reveals the answer and enables grading.
 - After grading a note, the plugin automatically advances to the next one.
 - The question and answer can be swapped through the settings.
+- **Extra side** – An optional third section that is revealed alongside the answer, regardless of the note's orientation.
 
-### Review Sessions
+### Review Sessions (optional)
 
 - Each review session gets a unique ID when a new query is executed.
 - Notes are automatically assigned the current session ID when opened during a review session.

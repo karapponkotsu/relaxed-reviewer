@@ -40,7 +40,7 @@ export default class NoteViewer {
 
 			const sessionId = this.getSessionId();
 
-			if (sessionId !== null) {
+			if (sessionId !== null && this.plugin.settings.saveSession) {
 				await this.fileInfo.setSessionId(file, sessionId);
 			}
 

@@ -28,6 +28,14 @@ export class MySettingTab extends PluginSettingTab {
 				},
 			},
 			{
+				name: 'Save session',
+				desc: 'Save session starting date into the note opened within that session',
+				control: {
+					type: 'toggle',
+					key: 'saveSession',
+				},
+			},
+			{
 				name: 'Max grade',
 				desc: 'The highest grade value (0 to n)',
 				control: {

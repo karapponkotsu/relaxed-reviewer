@@ -22,7 +22,9 @@ export default class Session {
 	async init(queryResult: string[]) {
 		if (this.notes.length < 1) {
 			this.notes = queryResult;
-			this.currentSessionId = new Date().toISOString();
+			if (this.plugin.settings.saveSession) {
+				this.currentSessionId = new Date().toISOString();
+			}
 		} else {
 			this.notes = this.notes.filter((item) => queryResult.includes(item));
 		}

@@ -62,6 +62,7 @@ LIST FROM #tag
 LIST FROM "folder" AND (#tag OR #tag)
 LIST WHERE property = "value"
 LIST WHERE file.mtime >= date(today) - dur(1 week) // Notes modified in the last week
+LIST WHERE file.mtime <= date(today) - dur(1 week) // Notes modified last week or older
 LIST SORT file.ctime ASC // Order by creation time
 LIST LIMIT 100
 LIST FROM [[note]] // Notes that link to the target note

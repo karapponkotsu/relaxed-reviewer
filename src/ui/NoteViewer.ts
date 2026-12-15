@@ -38,11 +38,11 @@ export default class NoteViewer {
 
 			if (!file) return;
 
-			const sessionId = this.getSessionId();
+			/*const sessionId = this.getSessionId();
 
 			if (sessionId !== null && this.plugin.settings.saveSession) {
 				await this.fileInfo.setSessionId(file, sessionId);
-			}
+			}*/
 
 			const lastModified = file.stat.mtime;
 			const daysAgo = Math.floor(
@@ -129,7 +129,10 @@ export default class NoteViewer {
 			});
 
 			previousButton.addEventListener('click', () => {
-				this.onPreviousNote();
+				void (async () => {
+					await this.saveSessionId(file);
+					this.onPreviousNote();
+				})();
 			});
 
 			const gradeButtonsContainer = buttonsContainer.createDiv({
@@ -162,7 +165,10 @@ export default class NoteViewer {
 			});
 
 			nextButton.addEventListener('click', () => {
-				this.onNextNote();
+				void (async () => {
+					await this.saveSessionId(file);
+					this.onNextNote();
+				})();
 			});
 
 			const editButton = buttonsContainer.createEl('button', {
@@ -219,6 +225,14 @@ export default class NoteViewer {
 		}
 	}
 
+	private async saveSessionId(file: TFile) {
+		const sessionId = this.getSessionId();
+
+		if (sessionId !== null && this.plugin.settings.saveSession) {
+			await this.fileInfo.setSessionId(file, sessionId);
+		}
+	}
+
 	private updateTitle(file: TFile) {
 		const view = this.getCentralView();
 		if (view) {
@@ -264,7 +278,9 @@ export default class NoteViewer {
 			}
 
 			button.addEventListener('click', () => {
-				void this.fileInfo.setGrade(file, i).then(() => {
+				void this.fileInfo.setGrade(file, i).then(async () => {
+					await this.saveSessionId(file);
+
 					buttonsContainer.querySelectorAll('button').forEach((btn) => {
 						btn.removeClass('mod-cta');
 					});

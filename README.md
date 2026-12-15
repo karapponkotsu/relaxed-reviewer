@@ -47,9 +47,10 @@ The plugin adds three commands, accessible via `Ctrl/Cmd + P`:
 ### Review Sessions (optional)
 
 - Each review session gets a unique ID when a new query is executed.
-- Notes are automatically assigned the current session ID when opened during a review session.
+- Notes are assigned the current session ID when you interact with them by grading or navigating to another note.
 - The session ID is saved as a note property (frontmatter), making it possible to identify which session a note belongs to.
-- You can use the session ID in a Dataview query to retrieve all notes opened during a particular session, allowing you to review the same set of notes again later.
+- You can use the session ID in a Dataview query to retrieve all notes associated with a particular session, allowing you to review the same set of notes again later.
+- Session tracking can be enabled or disabled in the plugin settings.
 - Use the **Reset session** command to clear the current session and start a fresh search.
 
 ## Example Dataview Queries
